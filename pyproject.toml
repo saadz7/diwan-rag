@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "diwan-rag"
+version = "0.1.0"
+description = "Search Arabic and English documents together, and answer with citations that are checked."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Mohammed Saad" }]
+keywords = ["rag", "arabic", "bilingual", "claude", "citations", "search"]
+dependencies = []
+
+[project.optional-dependencies]
+claude = ["anthropic>=2"]
+dev = ["pytest>=8", "ruff>=0.9"]
+
+[project.scripts]
+diwan = "diwan.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/diwan"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["SIM102"]
